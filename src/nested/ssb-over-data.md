@@ -25,7 +25,7 @@ If you operate mic-in-hand, you don't want this behavior — DATA mode disables 
 1. Open **Settings** and search for `SSB over Data`
 2. Uncheck it and save
 
-> **Tip:** On Yaesu rigs there's an alternative that keeps remote audio working *without* mode flips: leave SSB over Data off and set the radio's **SSB MOD SOURCE** to `REAR` and **REAR SELECT** to `USB`. Remote audio then flows through the rear USB input in regular SSB mode, and the hand mic still works normally — pressing the mic's own PTT re-selects the mic as the audio source.
+> **Tip:** On Yaesu rigs there's an alternative that keeps remote audio working *without* mode flips: leave SSB over Data off and set the radio's **SSB MOD SOURCE** to `REAR` and **REAR SELECT** to `USB` (on the FT-710, **MOD SOURCE** to `AUTO`; `USB` also works but turns the hand mic off). Remote audio then flows through the rear USB input in regular SSB mode, and the hand mic still works normally — pressing the mic's own PTT re-selects the mic as the audio source.
 
 ## Voice is silent, but FT8 works
 
@@ -33,7 +33,7 @@ The radio keys, the wattmeter reads 0 W and ALC doesn't move, yet FT8 and other 
 
 | Radio | Set on the radio |
 |---|---|
-| **Yaesu** (FT-710, FTDX10, FTDX101 and others) | **SSB MOD SOURCE** = `REAR` and **REAR SELECT** = `USB` |
+| **Yaesu** (FTDX10, FTDX101 and others) | **SSB MOD SOURCE** = `REAR` and **REAR SELECT** = `USB`. On the FT-710 set **MOD SOURCE** = `USB` instead; it has no REAR SELECT, and its `REAR` is the RTTY/DATA jack |
 | **Icom** (IC-7300, IC-7300 MK II and others with USB audio) | **MENU > SET > Connectors > MOD Input**: **DATA OFF MOD** = `USB` for voice in plain USB/LSB. With SSB over Data on, voice goes out in DATA mode, so set **DATA MOD** = `USB` as well. `USB` is for a USB-cable connection; an IC-7300 MK II on the Icom Network connection needs **DATA MOD** = `LAN` (see [IC-7300 Mk II over the network](rig-ic-7300.md#ic-7300-mk-ii-over-the-network-lan)). |
 
 Then, in **Settings > Radio**, edit the rig and pick the radio's own sound device (for example **USB Audio CODEC**) as the transmit audio, not the PC's speakers.
@@ -47,8 +47,8 @@ If you keep SSB over Data enabled on a Yaesu, set these radio menus or your tran
 | Radio menu | Set to | Why |
 |------------|--------|-----|
 | **DATA MODE** | `Others` | With the default `PSK` setting, the radio shifts TX about 1.5 kHz below the dial in DATA mode. On the FTDX10 this same change fixes the ±600 Hz DATA-mode TX offset. |
-| **SSB MOD SOURCE** | `REAR` | SSB TX audio comes from the rear port instead of the mic jack. |
-| **REAR SELECT** | `USB` | The rear port sources audio from the USB codec — where POTACAT sends it. |
+| **SSB MOD SOURCE** | `REAR` | SSB TX audio comes from the rear port instead of the mic jack. Not on the FT-710: set its **MOD SOURCE** to `USB` or `AUTO` instead. |
+| **REAR SELECT** | `USB` | The rear port sources audio from the USB codec — where POTACAT sends it. The FT-710 has no such item. |
 | **RPORT GAIN** (FTDX101D) | Start around `1` | The default of 50 is far too hot and distorts badly. Increase slowly while watching ALC. |
 
 ## Rig-specific notes

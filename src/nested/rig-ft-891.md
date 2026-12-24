@@ -33,7 +33,7 @@ The settings below are the community reference setup for the FT-891 with a Digir
 | **08-11** | DATA OUT LEVEL | `50` |
 | **08-12** | DATA BFO | `USB` |
 | **16-03** | HF PWR | `40` W |
-| **16-14** | DATA GAIN | `50` |
+| **16-14** | DATA DATA GAIN | `50` |
 
 > **Note:** Menu **08-12 DATA BFO** is `LSB` from the factory. The FT-891 takes the data mode's sideband from this menu, so FT8 and Winlink go out on LSB until it is set to `USB`. From 1.14.6, POTACAT shows this as a setup note, *Set DATA BFO to USB*.
 
@@ -62,5 +62,5 @@ CAT-level facts about this radio (useful with **Rig → Custom Command**):
 - The FT-891 takes RF gain as `000`–`030` over CAT. From 1.14.6, POTACAT's RF gain control maps its whole range onto that, closed to fully open.
 - TX power range is 5–100 W; the rig clamps at 5 W minimum.
 - ATU: send `AC002;` alone to start a tune cycle (`AC001; AC002;` together fails); `AC000;` turns the tuner off.
-- Filter width is `SH01xx;` — `SH0xx;` is IF shift, a different control.
+- Filter width is `SH01xx;`. IF shift is a different command, `IS`.
 - Split is `ST1;`, not `FT1;`.

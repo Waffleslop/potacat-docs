@@ -7,7 +7,7 @@ Kenwood rigs connect over **Serial CAT (Kenwood)** — the basic hookup (COM por
 ### Connection
 
 - Use the radio's **USB-B** port, not the ACC or COM connectors.
-- The default baud rate is `9600`. To change it, use radio menu **68** — and note you must **power-cycle the radio** for a baud change to take effect.
+- The default baud rate is `9600`. To change it, use the radio's **USB port communication speed** menu: **68** on the TS-590SG, **62** on the TS-590S — and note you must **power-cycle the radio** for a baud change to take effect.
 - If you get "no response from radio": match the baud on both sides, toggle **Disable DTR/RTS on connect** (USB adapters differ), and close every other program that could be holding the COM port.
 
 ### Rear (USB) audio: `TX;` vs `TX1;`

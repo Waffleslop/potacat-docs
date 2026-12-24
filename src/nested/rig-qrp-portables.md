@@ -28,7 +28,7 @@ Remote CW on the QMX requires **firmware 1.03 (`1_003_0`) or later** for DTR key
 
 | Where | Setting |
 |---|---|
-| QMX menu **System > GPS & Ser.Ports** | Serial Ports = `2` |
+| QMX menu **System > GPS & Ser.Ports** | USB serial ports = `2`. Switch the QMX off and on again for the change to take effect |
 | QMX menu **CW > CW Keyer** | Key from USB DTR = `USB 2` |
 | POTACAT rig | Serial CAT (Kenwood), QMX port 1, `38400`, **Disable DTR/RTS on connect** checked |
 | POTACAT audio in/out | QMX Digital Audio Interface |

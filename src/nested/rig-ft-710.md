@@ -24,10 +24,9 @@ The FT-710 exposes **two COM ports and a USB sound card** over one USB cable. Th
 | Menu | Set to | Why |
 |------|--------|-----|
 | **OPERATION SETTING → GENERAL → CAT-1 TIME OUT TIMER** | `1000` ms | The factory default of 10 ms is too short for CAT round-trips and causes spurious `?;` command rejections |
-| **RADIO SETTING → MODE SSB → SSB MOD SOURCE** | `REAR` | Without this, remote voice keys the radio but nothing is modulated (0 W, no ALC), even though FT8 works |
-| **RADIO SETTING → MODE SSB → REAR SELECT** | `USB` | Takes the rear-port voice audio from the USB sound card |
-| **OPERATION SETTING → CAT/LINEAR/TUNER → USB KEYING (CW)** | `DTR` | Required for remote CW keying (see below) |
-| **FUNC → RADIO SETTING → CW → CW BK-IN** | `ON` (or `SEMI`) | Without break-in the radio queues CW text but never keys the transmitter |
+| **RADIO SETTING → MODE SSB → MOD SOURCE** | `USB` (or `AUTO`, the factory setting) | With `MIC` or `REAR`, remote voice keys the radio but nothing is modulated (0 W, no ALC), even though FT8 works. On the FT-710 `REAR` is the RTTY/DATA jack, not the USB jack, and there is no REAR SELECT item |
+| **CW SETTING → MODE CW → PC KEYING** | `DTR` | Required for remote CW keying (see below). It is `OFF` from the factory |
+| **BK-IN** key on the **FUNC** screen | on | Without break-in the radio queues CW text but never keys the transmitter |
 
 ## Audio & digital modes
 
@@ -41,12 +40,12 @@ The FT-710 exposes **two COM ports and a USB sound card** over one USB cable. Th
 The FT-710's CAT `KY` command is unreliable for CW text — it raises the carrier but doesn't reliably key Morse. POTACAT instead keys this radio per-element using **DTR on the radio's second (CAT-2) COM port**:
 
 1. In POTACAT Settings, set **CW Key Port** to the radio's second COM port (e.g. `COM4` if CAT is on `COM3`, or `/dev/ttyUSB1` on Linux).
-2. On the radio, set **OPERATION SETTING → CAT/LINEAR/TUNER → USB KEYING (CW)** to `DTR`.
-3. Turn break-in on: **FUNC → RADIO SETTING → CW → CW BK-IN** = `ON` or `SEMI`.
+2. On the radio, set **CW SETTING → MODE CW → PC KEYING** to `DTR`.
+3. Turn break-in on with the **BK-IN** key on the **FUNC** screen. **CW SETTING → MODE CW → CW BK-IN TYPE** chooses `SEMI` or `FULL`.
 
 Without a **CW Key Port** configured, POTACAT falls back to the `KY` command — expect missed or garbled sending.
 
-> **Warning:** On Linux, some `cdc_acm` USB-serial drivers can't control the DTR pin (`Operation not supported` in the log). The pin sticks high and the radio can key continuously while POTACAT runs. POTACAT falls back to a Python/pyserial helper for CW text (install `python3` and `pyserial`), but that only handles word-at-a-time text — real-time paddle keying needs a cheap FTDI/CH340 USB-serial adapter wired to the rear **KEY** jack, set as the **CW Key Port**. If the rig gets stuck keyed, set **USB KEYING (CW)** = `OFF` on the radio.
+> **Warning:** On Linux, some `cdc_acm` USB-serial drivers can't control the DTR pin (`Operation not supported` in the log). The pin sticks high and the radio can key continuously while POTACAT runs. POTACAT falls back to a Python/pyserial helper for CW text (install `python3` and `pyserial`), but that only handles word-at-a-time text — real-time paddle keying needs a cheap FTDI/CH340 USB-serial adapter wired to the rear **KEY** jack, set as the **CW Key Port**. If the rig gets stuck keyed, set **PC KEYING** = `OFF` on the radio.
 
 ## Band scope (LibFT4222)
 

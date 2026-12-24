@@ -68,7 +68,7 @@ A known-good setup:
 
 1. POTACAT rig: **Serial CAT (Kenwood)** on the QMX's first USB port at `38400` baud, with **Disable DTR/RTS on connect** checked
 2. Audio in/out: the QMX Digital Audio Interface
-3. QMX menus: **System/GPS & Ser. Ports > Serial Ports** = `2`, and **CW/CW Keyer > Key from USB DTR** = `USB 2`
+3. QMX menus: **System/GPS & Ser. Ports > USB serial ports** = `2` (switch the QMX off and on again for it to take effect), and **CW/CW Keyer > Key from USB DTR** = `USB 2`
 4. **CW Key Port — optional (DTR/RTS keying):** the QMX's *second* COM port. The field is in **Settings > ECHOCAT**, under **Remote CW Keyer**
 
 ### Icom IC-7300 / IC-705 / IC-7610
@@ -85,7 +85,7 @@ Most Yaesu CAT ports only accept text CW (the `KY` command), not real-time paddl
 
 - **FTDX101D/MP**: the phone's paddle needs a **CW Key Port**. Without one the paddle is marked unavailable, because over CAT a paddle press would only key the transmitter. Typed and macro CW are sent through the radio's keyer memory over CAT; turn **BK-IN** on. This path has not yet been confirmed on the air for this radio.
 - **FTX-1**: typed and macro CW are sent through the radio's keyer memory over CAT; turn **BK-IN** on. This path has not yet been confirmed on the air for this radio.
-- **FT-710**: even *text* CW over `KY` is unreliable on this rig. Set **CW Key Port** to the radio's **CAT-2** serial port (the second COM port, e.g. `COM<n+1>`), and on the radio set **OPERATION SETTING > CAT/LINEAR/TUNER > USB Keying (CW)** = `DTR`. Also set **CAT-1 TIME OUT TIMER** = `1000 ms` and turn **CW BK-IN** on.
+- **FT-710**: even *text* CW over `KY` is unreliable on this rig. Set **CW Key Port** to the radio's **CAT-2** serial port (the second COM port, e.g. `COM<n+1>`), and on the radio set **CW SETTING > MODE CW > PC KEYING** = `DTR`. Also set **CAT-1 TIME OUT TIMER** = `1000 ms` and turn break-in on with the **BK-IN** key on the **FUNC** screen.
 
 ## Known Limitations
 

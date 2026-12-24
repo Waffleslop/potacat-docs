@@ -13,7 +13,7 @@ This page also covers the IC-7610, IC-7100, and IC-706MKIIG at the bottom.
 
 ## Radio-side CI-V settings
 
-Open **MENU > SET > Connectors > CI-V** and set:
+Open **MENU > SET > Connectors > CI-V** and set the items below. On the original IC-7300 there is no **CI-V** sub-menu: the same items sit directly under **MENU > SET > Connectors**.
 
 | Setting | Value | Why |
 |---|---|---|
@@ -38,12 +38,12 @@ Open **MENU > SET > Connectors > CI-V** and set:
 
 ## Stuck in transmit after closing ECHOCAT
 
-If the radio locks into TX when you close the ECHOCAT browser session, check **SET > Connectors > USB SEND/KEYING** and set **USB SEND** to `OFF`. When it's assigned to `RTS`, the serial control line can hold the radio keyed after the remote session ends. This is the durable, radio-side fix.
+If the radio locks into TX when you close the ECHOCAT browser session, check **SET > Connectors > USB SEND/Keying** (on the original IC-7300, directly under **SET > Connectors**) and set **USB SEND** to `OFF`. When it's assigned to `RTS`, the serial control line can hold the radio keyed after the remote session ends. This is the durable, radio-side fix.
 
 ## Digital modes: MOD input and levels
 
-- **SET > Connectors > MOD Input**: set **DATA MOD** to `USB` — some radios default data-mode audio to the ACC jack, which leaves JTCAT/FT8 transmitting dead air. `USB` is for a USB-cable connection. An IC-7300 MK II on the **Icom Network** connection needs **DATA MOD** = `LAN` instead; see [over the network](#ic-7300-mk-ii-over-the-network-lan).
-- **Voice silent but FT8 works?** Voice in plain USB/LSB uses **DATA OFF MOD**, a separate menu. Set **SET > Connectors > MOD Input > DATA OFF MOD** to `USB` (on an IC-7300 MK II too). See [Voice is silent, but FT8 works](ssb-over-data.md#voice-is-silent-but-ft8-works).
+- **SET > Connectors > MOD Input** (on the original IC-7300, directly under **SET > Connectors**): set **DATA MOD** to `USB` — some radios default data-mode audio to the ACC jack, which leaves JTCAT/FT8 transmitting dead air. `USB` is for a USB-cable connection. An IC-7300 MK II on the **Icom Network** connection needs **DATA MOD** = `LAN` instead; see [over the network](#ic-7300-mk-ii-over-the-network-lan).
+- **Voice silent but FT8 works?** Voice in plain USB/LSB uses **DATA OFF MOD**, a separate menu. Set **SET > Connectors > MOD Input > DATA OFF MOD** to `USB` (on an IC-7300 MK II too; on the original IC-7300 the item is **SET > Connectors > DATA OFF MOD**). See [Voice is silent, but FT8 works](ssb-over-data.md#voice-is-silent-but-ft8-works).
 - **USB MOD Level** around 50% is a good starting point; watch the ALC meter during TX and back off if it's slamming.
 - The radio's USB audio output must carry **AF** (normal receive audio), not IF — check the USB AF output setting under **SET > Connectors**.
 - If ECHOCAT's RX meter shows clipping, lower the radio's USB AF output level — some users run it around 10%.
@@ -60,10 +60,10 @@ Remote CW on the IC-7300 works well, but only over a **direct CI-V serial connec
 Setup:
 
 1. Connect the rig as a direct CI-V serial rig (not rigctld Network / Hamlib).
-2. On the radio, set **MENU → SET → Connectors → USB SEND/Keying → USB Keying (CW)** to the line named in the rig editor's **Setup instructions**: **RTS** by default for the IC-7300 and IC-7300 MK II. If the radio is already set to DTR, set **CW keying line (USB CW over CAT port)** in **Settings > Radio** to **DTR** instead.
+2. On the radio, set **MENU → SET → Connectors → USB SEND/Keying → USB Keying (CW)** (on the original IC-7300, **MENU → SET → Connectors → USB Keying (CW)**) to the line named in the rig editor's **Setup instructions**: **RTS** by default for the IC-7300 and IC-7300 MK II. If the radio is already set to DTR, set **CW keying line (USB CW over CAT port)** in **Settings > Radio** to **DTR** instead.
 3. Leave POTACAT's **CW Key Port** set to `(none)` — the 7300 is keyed through its existing USB connection.
 
-> **Warning:** **Linux users:** the kernel's `cdc-acm` driver can't control the DTR pin on the 7300's USB port (`Operation not supported` in the log). Worse, the stuck-high DTR line will key the radio continuously the moment it enters CW mode. On Linux, set **USB Keying (CW)** to `OFF` to stop the phantom keying. For real paddle keying, wire a cheap FTDI/CH340 USB-serial adapter to the radio's 3.5&nbsp;mm KEY jack (adapter DTR pin → tip, GND → sleeve) and select it as the **CW Key Port**. Note that common "CI-V data cables" are *not* keying cables — the DTR pin isn't broken out — and the CW Key Port must be a *different* COM port than your CAT port.
+> **Warning:** **Linux users:** the kernel's `cdc-acm` driver can't control the DTR pin on the 7300's USB port (`Operation not supported` in the log). Worse, the stuck-high DTR line will key the radio continuously the moment it enters CW mode. On Linux, set **USB Keying (CW)** to `OFF` to stop the phantom keying. For real paddle keying, wire a cheap FTDI/CH340 USB-serial adapter to the radio's KEY jack, which takes a 6.35&nbsp;mm stereo plug on the original IC-7300 (adapter DTR pin → tip, GND → sleeve) and select it as the **CW Key Port**. Note that common "CI-V data cables" are *not* keying cables — the DTR pin isn't broken out — and the CW Key Port must be a *different* COM port than your CAT port.
 
 CW **text macros** are sent over the normal CAT connection and work everywhere, including Linux.
 
@@ -110,7 +110,7 @@ To set it yourself: **Settings > Radio**, edit the rig, **Advanced > CI-V pacing
 
 - The Mk II's default CI-V address is **`B6h`**, not the original 7300's `94h`. This is the #1 Mk II gotcha — if you copied settings from an original 7300, fix the address and select the Mk II rig profile.
 - The Mk II has a LAN port, and POTACAT can use it. See [IC-7300 Mk II over the network (LAN)](#ic-7300-mk-ii-over-the-network-lan) below. USB remains the most-proven connection.
-- Everything else on this page (CI-V settings, USB SEND, CW keying, Linux notes) applies to the Mk II as well.
+- Everything else on this page (CI-V settings, USB SEND, CW keying, Linux notes) applies to the Mk II as well, with three differences in the radio's menus. The Mk II has no **CI-V USB Baud Rate** item. Echo back is two items, **CI-V USB (A) Echo Back** and **CI-V USB (B) Echo Back**. **USB SEND** and **USB Keying (CW)** name the port as well as the line, for example **USB (A) RTS**.
 
 ## IC-7300 Mk II over the network (LAN)
 
@@ -143,7 +143,7 @@ Click **Test Connection**. For JTCAT and SSTV over the network, set **Audio sour
 - CI-V address is **`98h`**.
 - **Band scope:** the scope needs 115200 baud over USB. On the radio, set **MENU > SET > Connectors > CI-V > CI-V USB Port** to `Unlink from [REMOTE]` (the factory setting), then **CI-V USB Baud Rate** to `115200`, and set the baud rate in POTACAT to 115200 as well. While the USB port is linked to [REMOTE] it follows the plain **CI-V Baud Rate**, which stops at 19200, and POTACAT at 115200 cannot reach the radio. POTACAT shows this as a setup note from 1.14.6.
 - The USB 3.0 socket, **[USB 2]**, is the I/Q port. POTACAT does not use it; see [IC-7610: the I/Q Port and HDSDR](rig-ic-7610-iq.md).
-- **No TX audio from ECHOCAT/digital modes**: set **MENU > SET > Connectors > MOD INPUT > SSB MOD** to `USB1` (or `USB2`, whichever port your cable is on), and set **SSB-D MOD** to the same.
+- **No TX audio from ECHOCAT/digital modes**: open **MENU > SET > Connectors > MOD Input**. Set **DATA OFF MOD** for voice and the data mode's item (**DATA1 MOD**, **DATA2 MOD** or **DATA3 MOD**) for digital modes to an option that includes `USB`. The audio comes in on **[USB 1]**; **[USB 2]** carries I/Q only.
 - If **Test Connection** passes but the radio never QSYs, type the bare COM port name (e.g. `COM7`) into the manual COM field instead of accepting the auto-detected "Silicon Labs CP210x" dropdown entry.
 
 ## IC-7100 & IC-706MKIIG (DigiRig)

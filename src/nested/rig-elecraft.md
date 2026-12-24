@@ -37,7 +37,7 @@ From 1.14.6, the **ATU** button starts the K3's tuner. Before, it did nothing.
 
 ## KX2 / KX3
 
-- Both work out of the box over **Serial CAT (Kenwood)** at `38400` baud.
+- Both work over **Serial CAT (Kenwood)** at `38400` baud. The radio's **RS232** menu is `4800 b` from the factory, so set it to `38400` to match.
 - From 1.14.6, the **ATU** button starts the tuner. Before, it did nothing.
 - **FT8/JTCAT**: the KX-series per-band memory recall can override DATA A when you change bands. Set the Radio Model to **KX2/KX3** so POTACAT re-sends the mode after each QSY.
 - The K3 filter-width advice above applies here too: set per-mode widths in **Settings > Tuning**.
