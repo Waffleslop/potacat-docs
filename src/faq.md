@@ -32,6 +32,18 @@ POTACAT desktop and ECHOCAT Web are free and open source, and always will be. Tw
 
 From 1.13.2, **Settings > Cloud** takes **Email or callsign**. Accounts made with Sign in with Apple and Hide My Email don't have an address you know, so sign in with your callsign and the account's password.
 
+#### I pressed Upload and POTACAT says Cloud already has my contacts. What should I do?
+
+From 1.14.9, if POTACAT Cloud already holds contacts for your account, **Upload** says how many and asks before sending. If this computer's log is a separate copy of the same contacts, uploading stores each one twice. Upload from one computer only; the others get the contacts through sync. **Upload anyway** goes ahead, **Cancel** stops.
+
+#### Can Cloud sync delete contacts from my Cloud logbook?
+
+Not by itself. From 1.14.8, a sync never deletes a contact from the Cloud; removing a real duplicate is yours to do with **Find Duplicates**. If more than 25 deletions would reach your Cloud logbook within an hour, or any deletion of a contact that belongs to another operator profile on this computer, POTACAT holds them and asks: **Keep in Cloud**, or **Delete N from Cloud**. From 1.14.9, when Cloud holds back deletions from this computer, **Settings > Cloud** says how many it kept; **Review** lists them. Your local log is not touched either way.
+
+#### How do I delete my POTACAT Cloud account?
+
+From 1.14.9, **Delete account** is a link in **Settings > Cloud**. It emails you a link to delete your POTACAT Cloud account and its Cloud logbook copy. The log on this computer is not touched.
+
 #### Which platforms does the desktop app support?
 
 Windows 10 and later, macOS 12 (Monterey) and later, and Linux (including arm64), with installers for all three at [potacat.com](https://potacat.com). On a Raspberry Pi, use a Pi 4 or 5 with 64-bit Raspberry Pi OS and the `arm64` files; see [Installation: Linux](nested/installation.md#linux). Chromebooks are not a supported platform.

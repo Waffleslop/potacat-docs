@@ -97,6 +97,14 @@ POTACAT tracks special events and contests such as **13 Colonies**, **ARRL WAS 2
 
 For **13 Colonies**, a progress checklist tracks which special-event stations you've worked, and the JTCAT/FT8 views flag 13 Colonies calls you've already worked. In the mobile app, the progress chart shows the *last known spot* of each station you're still missing.
 
+From 1.14.10:
+
+- **Event announcements.** When POTACAT's events list carries news about an event (what it is, when it runs, a link), POTACAT shows it once, in a window over the main screen. **Not now** closes it.
+- **Event goals.** An event can set a goal, such as 10 contacts in a day. Its board shows a meter that fills as you go, and a celebration when you reach the goal. Every contact counts once: one station per band and mode per UTC day, a two-fer or three-fer once, no dupes. Counting is automatic. **Not now** on the board hides the meter.
+- **Announcements from POTACAT.** POTACAT checks POTACAT Cloud once an hour for news, signed in or not, and shows each item once, in the same window. The request carries the app version and, if you are signed in, your sign-in token. Turn it off in **Settings > Logging > Events & Awards**, **Show announcements from POTACAT**.
+- **12 Days of Christmas 2026** (14 to 25 December UTC) is tracked like 13 Colonies: the board ticks the 12 stations and the bonus stations from your log, their spots carry a **12D** badge, and JTCAT's event hunt offers it.
+- **Built-in events always show.** An event built into POTACAT appears in **More > Contests** and in Settings even when the online events list does not carry it yet.
+
 > **Note:** Event progress comes from QSOs logged in POTACAT — some users report that importing an ADIF does not update 13 Colonies progress.
 
 

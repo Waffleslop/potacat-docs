@@ -4,11 +4,12 @@ POTACAT includes a built-in CW keyer. Plug in a MIDI paddle (e.g. HaliKey or N6A
 
 **Setup:**
 1. Tick **Enable CW Keyer** in **Settings > Station**, under **CW Keyer**
-2. Select your **Keyer Mode**: Iambic B, Iambic A, or Straight key
-3. Set your **Speed** (WPM)
-4. Click **Refresh** to detect MIDI devices, then select yours
-5. Use the **Learn** buttons to map dit and dah MIDI notes from your paddle
-6. Enable **Local sidetone** and adjust pitch/volume
+2. Choose **Keyer Type**: **Paddle: Vail, VBand or MIDI**, or **K1EL WinKeyer**. From 1.14.9 these are the two choices; there is nothing to match to your adapter's mode.
+3. Select your **Keyer Mode**: Iambic B, Iambic A, Ultimatic (from 1.14.10), or Straight Key. From 1.14.9 it shows for keyboard paddles too. In Ultimatic, with both paddles held, the paddle you closed last repeats. It works in the desktop keyer, in ECHOCAT Web's keyer and on a WinKeyer.
+4. Set your **Speed** (WPM)
+5. Click **Refresh** to detect MIDI devices, then select yours
+6. Use the **Learn** buttons to map dit and dah MIDI notes from your paddle
+7. Enable **Local sidetone** and adjust pitch/volume
 
 **How it works:** POTACAT reads your paddle events (MIDI via the Web MIDI API, or Ctrl-key presses from a VBand/Vail adapter), runs an Iambic keyer state machine, and keys the radio over the best route available for your rig — `cw key` commands via the SmartSDR TCP API on FlexRadio, CI-V key up/down commands on Icom, or DTR pulses on a dedicated serial port. This preserves your exact fist timing — no buffering.
 
@@ -16,9 +17,11 @@ POTACAT includes a built-in CW keyer. Plug in a MIDI paddle (e.g. HaliKey or N6A
 
 ## WinKeyer
 
-The K1EL WinKeyer (WK2/WK3) is supported as a keyer type. Select it in **Settings > CW Keyer** and choose its serial port in the **WinKeyer Port** dropdown. WinKeyer also works with FlexRadio direct connections — you can key a Flex through a WinKeyer on the PC without SmartSDR running.
+The K1EL WinKeyer (WK2/WK3) is supported as a keyer type. Select it in **Settings > Station**, under **CW Keyer**, and choose its serial port in the **WinKeyer Port** dropdown. WinKeyer also works with FlexRadio direct connections — you can key a Flex through a WinKeyer on the PC without SmartSDR running.
 
 > **Tip:** If your WinKeyer (or a virtual COM port) doesn't appear in the dropdown, type the port name manually (e.g. `COM5`). The **WinKeyer Port** and **CW Key Port** fields both accept typed port names in addition to the auto-detected list.
+
+From 1.14.10, POTACAT sends the WinKeyer the **Keyer Mode** you chose (Iambic A, Iambic B or Ultimatic). Before, it set every WinKeyer to Iambic B when it connected.
 
 > **Note:** For reversed paddles, tick **Swap paddles** in **Settings > Station**, under **CW Keyer**. It applies to the MIDI paddle and the K1EL WinKeyer.
 

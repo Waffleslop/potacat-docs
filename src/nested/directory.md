@@ -1,6 +1,6 @@
 # Directory
 
-Directory is a list of things to tune to that aren't spots: nets, shortwave broadcasts, signals that are always on the air, and your own frequency chart. Open it from **More ▾ > SWL/HF Net Directory**. It needs no setting.
+Directory is a list of things to tune to that aren't spots: nets, shortwave broadcasts, signals that are always on the air, and your own frequency chart. Open it from **More ▾ > Directory** (**SWL/HF Net Directory** before 1.14.9). It needs no setting.
 
 It has four tabs: **HF Nets**, **SWL Broadcasts**, **Landmarks** and **Channels**. Click a row to tune it. The Up and Down arrow keys step through the rows.
 
@@ -8,7 +8,7 @@ ECHOCAT Web has the same lists under its **Dir** tab.
 
 ## Landmarks
 
-Signals worth dialling into at any time, each with a line saying what it is: the time stations (WWV, WWVH, CHU and RWM), the NCDXF beacons, NOAA weather, the calling frequencies and a few oddities.
+Signals worth dialling into at any time, each with a line saying what it is: the time stations (WWV, WWVH and RWM), the NCDXF beacons, NOAA weather, the calling frequencies and a few oddities.
 
 - Click a row to tune it. The panel beside the list explains it: **What you'll hear**, **Why it matters** and **Try this**.
 - On a beacon frequency, the panel names the beacon transmitting right now.

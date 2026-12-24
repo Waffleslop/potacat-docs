@@ -127,7 +127,8 @@ Some Wayland desktops, including Raspberry Pi OS Trixie, crash POTACAT at start 
 
 - On Linux the radio's sound card often appears under its chip name, such as **PCM2901** or **PCM2903B**, rather than **USB Audio CODEC**. Pick that entry for the rig's audio input and output.
 - If you see only the computer's built-in devices, check that the radio is plugged in and switched on, then restart POTACAT. The sound system (PipeWire or PulseAudio) has to see the device before POTACAT can.
-- If the radio keys but puts out little or no power on FT8, SSTV or voice from ECHOCAT, raise the device's **output** level in your desktop's sound settings, then fine-tune with POTACAT's own level.
+- If the radio keys but puts out little or no power on FT8, SSTV or voice from ECHOCAT, raise the device's **output** level in your desktop's sound settings, then fine-tune with POTACAT's own level. The full checklist is on potacat.com: [FT8 keys the radio but no power out](https://potacat.com/guides/ft8-no-power-out/).
+- On Ubuntu 26, one operator found that changing the sound card's profile in **pavucontrol** broke transmit audio, and that restarting PipeWire brought it back. This is one setup's report, not something POTACAT requires.
 
 ### Notes by distribution
 

@@ -41,10 +41,13 @@ You can also configure ECHOCAT from **Settings > ECHOCAT**, where you can change
 
 Pairing links the app to your desktop with a QR code — no typing IP addresses.
 
-1. In POTACAT, open **Settings > ECHOCAT** (or **Summary**). On the **ECHOCAT** card, click **Pair my device…**. A dialog opens with a QR code and a link you can copy.
-2. In the ECHOCAT app, scan the QR code — or scan it with your phone's camera app and open the link.
+1. In POTACAT, open **Settings > ECHOCAT** (or **Summary**). On the **ECHOCAT** card, click **Pair my device…**. The window opens on a QR code with one line, *Point your phone's camera here*, and a status line that follows along until your phone is connected.
+2. Point your phone's camera at the code.
+3. Both screens show the same six-digit number. Check that they match, then click **Approve** on the desktop. Approve is always needed.
 
-Pairing by QR code or link needs no approval on the desktop. The code works once.
+The code renews itself while the window is open: there is no countdown and no expired code, and closing the window cancels it. The address, the token and the 24-hour link are behind **Trouble pairing?**. If your ECHOCAT app has not updated yet, **Show the older code** there gives it a code it can read.
+
+This is pairing in POTACAT 1.14.9. Before 1.14.9 the dialog showed a QR code and a link to copy, the code worked once, and pairing by code needed no approval on the desktop.
 
 **Tap to pair.** On the same network, the app can also discover your desktop automatically. Tap the discovered rig, and an Approve/Deny window opens on the desktop: click **Approve**. This is the setting **Allow tap-to-pair from the local network** in **Settings > ECHOCAT**, on by default.
 
@@ -90,6 +93,15 @@ The **STOP** button is an emergency kill switch that immediately drops PTT and h
 From 1.14.2, ECHOCAT Web always shows its **HALT** button. Before, it was hidden in CW and RTTY and whenever the radio's mode had not arrived.
 
 **Wired earbuds (iPhone app):** a press of the earbud button keys PTT at once. Just after the audio route changes, such as when you plug the earbuds in, there's a short wait of about 1.5 seconds first. If a long press opens Siri, turn off **Press and Hold for Siri** in the iPhone's Settings.
+
+#### Talking from the phone needs PTT, not VOX
+
+As of 24 December 2026, the ECHOCAT app cannot key the radio from your voice at the phone. It sends the phone's microphone to the radio only while PTT is held.
+
+- To talk from the phone, turn ECHOCAT's audio on and hold **PTT**. Release it to listen.
+- The **VOX** button and slider in the app's rig controls, under **Transmit**, are for the radio's own VOX: on or off, and its gain. They do not make the phone listen for your voice. With PTT up the radio gets silence from the phone, so its VOX has nothing to trip on, wherever the slider is set.
+- You can leave the radio's VOX off. PTT does not need it.
+- The radio's VOX is for sound that reaches the radio another way, such as a microphone plugged into it.
 
 ### Audio
 
@@ -155,7 +167,7 @@ ECHOCAT includes a full CW keyer that lets you send CW from your phone's touchsc
 ### CW Panel Controls
 
 - **WPM** — adjust sending speed (5–50 WPM)
-- **Keyer mode** — Iambic B, Iambic A, or Straight Key
+- **Keyer mode** — Iambic B, Iambic A, or Straight Key. From POTACAT 1.14.10, ECHOCAT Web's keyer has Ultimatic too.
 - **Sidetone** — adjustable frequency (400–900 Hz) and volume
 - **Macro buttons** — programmable CW messages, up to 25. Customize the labels and text in POTACAT's desktop settings.
 - **Free text field** — type any text and send it as CW
@@ -168,7 +180,7 @@ ECHOCAT supports three keying methods that can work simultaneously:
 
 2. **Paddle CW (TX/RX keying)** — Touch the on-screen paddle or use a Bluetooth MIDI paddle. Your phone sends paddle contact events over WebSocket, POTACAT's iambic keyer generates the timing, and TX/RX commands key the radio. Preserves your sending rhythm.
 
-3. **Hardware DTR keying** — A dedicated USB-to-serial adapter wired to your radio's key jack. Best for absolute timing precision. See the [Remote CW Setup Guide](/remote-cw-setup) for wiring details.
+3. **Hardware DTR keying** — A dedicated USB-to-serial adapter wired to your radio's key jack. Best for absolute timing precision. See [Remote CW Keying](nested/remote-cw.md) for wiring details.
 
 > **Sidetone:** For paddle CW and DTR keying, your phone generates local sidetone via its speaker — the radio's sidetone is not used since TX/RX keying bypasses the radio's internal keyer. For CW macros, the phone's sidetone plays the same words the radio sends, with your name and other macro fields filled in, at even timing. After a macro, receive audio comes back after a short tail sized to the connection: about 0.25 s on your home network, under 0.5 s over Cloud.
 

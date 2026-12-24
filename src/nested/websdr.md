@@ -29,6 +29,20 @@ From POTACAT 1.13.8, the same list takes an **rtl_tcp** server: an RTL-SDR runni
 - Tune outside your radio's range (NOAA weather, a 2 m repeater on an HF rig) and POTACAT tunes only the SDR and won't transmit; tune back into range and the radio is back.
 - From 1.14.3, a tune from ECHOCAT does the same: when POTACAT can't move the radio (no CAT link, or the frequency is out of its range), it listens through an SDR that covers the frequency, and connects a listed SDR first if needed.
 
+## With the radio off
+
+From 1.14.9. With an SDR connected from the VFO window and the radio switched off or not answering, a spot click, the VFO dial or a typed frequency tunes the SDR, instead of saying the radio is not connected. An amber chip, **Radio off: SDR only**, says so, and nothing is sent to the radio. When the radio comes back, it keeps its own dial.
+
+## SDRplay through SDRconnect
+
+From 1.14.9, and not yet tried with a real receiver. An SDRplay receiver open in SDRplay's SDRconnect (nRSP-ST, RSP1B, RSPdx, RSPduo) can give a band scope, listening and FT8 receive.
+
+1. In SDRconnect, turn on its own WebSocket server.
+2. In **Settings > Radio**, edit the radio. Under **Band scope from an SDR**, tick **Show a band scope from a separate SDR (RTL-SDR, SDRplay) for this rig**.
+3. Set **SDR type** to **SDRconnect (SDRplay nRSP-ST, or any SDRplay on SDRconnect)**.
+
+POTACAT puts every SDRconnect setting it changed back when it lets go.
+
 ## FT8 from a WebSDR
 
 From 1.14.2, JTCAT can decode from a WebSDR instead of the radio's sound card. See [Decode from a WebSDR](jtcat.md#decode-from-a-websdr).

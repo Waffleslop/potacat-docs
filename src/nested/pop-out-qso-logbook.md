@@ -2,6 +2,12 @@
 
 Press **F2** or click the **Logbook** button in the toolbar to open a detachable logbook window showing all your logged QSOs.
 
+From 1.14.10:
+
+- **Click a callsign** to open its QRZ.com page. Double-click still edits. Contact details always has **Open QRZ page**.
+- **QSOs today** in the toolbar counts today's contacts (UTC). Click it for totals by band and mode. Turn it off in **Settings > Display**.
+- **Two-fer hunts** (one station at two parks, logged a moment apart) are two contacts. Sync, import and Find Duplicates no longer drop the second park.
+
 Features:
 - **Search** across all fields
 - **Sortable columns** (click headers)

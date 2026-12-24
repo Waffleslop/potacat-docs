@@ -35,4 +35,6 @@ The map box has two buttons:
 
 FT8 decodes show a state badge on a station in a state you still need on that band and mode. In the JTCAT window's **AUTO** menu, pick **Hunt: Wanted states** and POTACAT answers only those stations. See [JTCAT](jtcat.md).
 
+> **Note:** From 1.14.10, a contact QRZ shows as confirmed counts as confirmed on the map, here and in the DXCC tracker, and the map legend's **QRZ** button downloads your QRZ logbook.
+
 > **Note:** From 1.14.0, eQSL and ClubLog confirmations count as confirmed here, in the [DXCC Tracker](dxcc-tracker.md) and in confirmed-only exports.

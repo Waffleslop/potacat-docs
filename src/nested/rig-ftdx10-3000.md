@@ -74,7 +74,8 @@ From 1.14.7 these are two **Radio Model** choices: **FTDX101D** at 100 W and **F
 
 ## FT-991A notes
 
-- Set **MENU 109 SSB PORT SELECT** so SSB TX audio comes from the USB port (`USB`) — required for ECHOCAT voice.
+- **Transmit audio input (FT-991 and FT-991A, from 1.14.10).** Over serial CAT, POTACAT sets the radio to take transmit audio from its rear USB jack, so ECHOCAT voice is heard on the air instead of a silent carrier, and puts the menus back when it disconnects. To choose another source, or **As set on the radio (POTACAT changes nothing)**, use **Transmit audio input** in the rig editor (**Settings > Radio**, **Edit**).
+- Before 1.14.10, on a connection other than serial CAT, or with **As set on the radio** chosen: set **MENU 109 SSB PORT SELECT** so SSB TX audio comes from the USB port (`USB`) — required for ECHOCAT voice.
 - Like the FT-710, change the radio's **DATA MODE** from `PSK` to `OTHERS` if you use SSB-over-DATA, or TX lands off frequency.
 - **Sharing the radio with Win4Yaesu:** Win4Yaesu holds the physical CAT port, so give POTACAT a virtual port with rig type **Serial CAT (Kenwood / Yaesu)**. See [Sharing Your Radio with Other Programs](sharing-your-radio.md). Note that com0com does not work inside a Windows VM; VSP Manager (free for hams) is an alternative there.
 

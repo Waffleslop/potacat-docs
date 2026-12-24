@@ -1,6 +1,6 @@
 # Installation
 
-1. Download the latest installer from [potacat.com](https://potacat.com) or the [GitHub Releases](https://github.com/Waffleslop/POTACAT/releases) page
+1. Download the installer from [potacat.com](https://potacat.com) or the [GitHub Releases](https://github.com/Waffleslop/POTACAT/releases) page
 2. Run the installer (`.exe` for Windows; for macOS and Linux see [below](#macos))
 
    **System requirements:** Windows 10 or later; **macOS 12 (Monterey) or later**; 64-bit Linux on a PC or a Raspberry Pi 4 or 5.

@@ -1,8 +1,8 @@
 # The ECHOCAT App: What It Has Today
 
-This page describes the ECHOCAT phone app, version 1.6.0, on iPhone and Android, with its over-the-air updates through 23 November 2026. Version 1.6.0 reached the App Store on 22 November 2026 and is on Google Play. The latest POTACAT desktop on that date is 1.14.7.
+This page describes the ECHOCAT phone app, version 1.6.2, on iPhone and Android, as of 7 December 2026. Version 1.6.2 reached Google Play on 6 December 2026 and the App Store on 7 December 2026. Version 1.6.0 reached the App Store on 22 November 2026. There was no 1.6.1 in either store. Where a feature needs a newer POTACAT desktop, the version is given; the desktop release of 28 November 2026 is 1.14.9.
 
-If your phone is on 1.5.x, update from the store. Version 1.5.x has an older Settings layout and lacks everything marked **1.6.0** below. **Settings > Help > About** shows your version.
+If your phone is on 1.5.x or 1.6.0, update from the store. Version 1.5.x has an older Settings layout and lacks everything marked **1.6.0** below. Version 1.6.0 lacks what is marked **1.6.2**. **Settings > Help > About** shows your version.
 
 Most of the app is a remote view of POTACAT on your shack computer. Where a feature needs a certain POTACAT version, the line says so; on an older desktop the feature is hidden or shows nothing.
 
@@ -10,7 +10,14 @@ For pairing and connection paths, see [ECHOCAT](../echocat.md) and [Connectivity
 
 ## Updates
 
-- App updates arrive over the air for version 1.6.0. On an older store version, update from the store.
+- Smaller app updates arrive over the air for versions 1.6.0 and 1.6.2, when the app is opened. On an older store version, update from the store.
+- **1.6.2** added:
+  - BTECH BS-50 speaker-mic support. See [Bluetooth PTT Button](#bluetooth-ptt-button).
+  - The audio bridge runs on a newer WebRTC, with fixes for crashes some operators saw when starting it.
+  - iPhone: no two-second freeze when a Bluetooth headset or speaker-mic connects, and no crash when the app restarts to apply an update.
+  - CW macros: `{RST}` uses the report typed in the Log QSO sheet.
+  - First-run setup keeps a desktop paired during setup.
+  - iPhone: the Settings gear stays on screen at the larger text sizes.
 - When an update is ready, a card at the top of **Settings** reads *An update is available* and *Tap here to install it. ECHOCAT restarts in a few seconds.* While you transmit it reads *It installs when you stop transmitting.*
 - **1.6.0:** when an update has downloaded after the shack connected, a card over the app reads *An update is available*, with **Install** (ECHOCAT restarts now) and **Later** (it installs at the next launch). It shows once per launch, and **Install** is greyed while you transmit.
 - A new store version gets a one-time card on Spots.
@@ -93,6 +100,7 @@ An iPhone can connect to a FlexRadio with no desktop. It needs no POTACAT Cloud.
 
 - With the Long row layout, the callsign stays pinned on the left and the middle columns slide sideways together under a column header. When everything fits, nothing scrolls.
 - Frequencies in MHz show with dots between the digit groups.
+- **Scan runs on the desktop** with POTACAT 1.14.8 or newer: the Scan button starts the scan on the desktop with the phone's filters and dwell, so it keeps going with the phone locked. Starting FT8 stops it. With an older desktop, on Local Rig, on FlexRadio direct and on a Guest Pass, the phone runs the scan as before.
 - The Spots map tints the states you have worked and confirmed, and Hunt has a wanted-state choice. This needs POTACAT 1.13.2.
 - The map loads without the internet.
 - The Log sheet from a spot has **+ Add second operator**, then **+ Add another operator**, with no limit. The button becomes **Log N QSOs**. Each operator is logged as a separate contact, and only the first one re-spots.
@@ -152,7 +160,13 @@ In app 1.6.0. A tab labelled **APRS**, after Map. It needs POTACAT 1.14.7 and sh
 - **Band** opens **Band and radio settings**, with **Band to listen on** and **Report what I hear (iGate)**.
 - **Beacon** opens a sheet with **Send over the internet**. After a send it reads, for example, *Sent 11:34 · seen on APRS-IS*.
 - Tap a station for its sheet: distance, last heard, whether it is moving and how it was heard.
-- **Not on the phone:** a beacon on the radio (with POTACAT 1.14.7), APRS messages and your own beacon text. Nothing on the APRS tab transmits by itself. A Guest Pass sees the map, the list and the filter only.
+- **With POTACAT 1.14.8 or newer:**
+  - **Send over the radio** on the Beacon sheet, shown only when the desktop offers it, with the band, frequency and power above it. One press sends one frame; the desktop keys and unkeys. The line under it then reads, for example, *Sent 11:34 · the radio transmitted* or *Not sent:* and the reason.
+  - **Heard you.** After a radio beacon the sheet reads *Listening for who heard you · 14 min left*, then, for example, *Heard by N0CALL-10, 412 mi*, and a notice says the same.
+  - **Map view.** With **Map view** chosen, internet stations follow what the map shows.
+  - **Find a call.** A full callsign typed in the search and sent with the keyboard's search key is followed at any distance.
+  - **Band tags from the shack.** A station heard on 2 m and on 30 m shows under both.
+- **Not on the phone:** APRS messages and your own beacon text. Nothing on the APRS tab transmits by itself. A Guest Pass sees the map, the list and the filter only.
 
 ## Radio Controls
 
@@ -167,12 +181,19 @@ In app 1.6.0. A tab labelled **APRS**, after Map. It needs POTACAT 1.14.7 and sh
 
 ### Bluetooth PTT Button
 
-In app 1.6.0, on iPhone and Android, on a phone with Bluetooth LE. A Bluetooth speaker-mic button can key the radio.
+From app 1.6.0, on iPhone and Android, on a phone with Bluetooth LE. A Bluetooth speaker-mic button can key the radio.
+
+- **BTECH BS-50 (1.6.2).** Supported from app 1.6.2, on iPhone, iPad and Android. It shows as *BS-50* in the pairing list. Older app versions do not support it.
+- **TIDRADIO TID-MIC.** Added by over-the-air update on 5 and 6 December 2026, so a 1.6.0 or 1.6.2 install has it after the app has been opened once. It shows as *TID-MIC* followed by a short code. It was built from an operator's log and has not been tested on a TID-MIC by us.
 
 - Open **Settings > Station > Bluetooth PTT button** and tap **Pair a button**, then **Pair** beside it under *BUTTONS NEARBY*. The test on that screen lights while the button is held and does not key the radio.
 - Press keys the radio and release unkeys it. It works only while the audio bridge is on and the radio is in a voice mode.
 - A hold stops after 3 minutes. Fifteen seconds before, a card reads *Transmit stops in 15 seconds* with **Keep transmitting**, which adds 3 minutes. With the screen locked the warning is a vibration only.
-- Losing the desktop or the button ends a hold. Going to the background does not.
+- Losing the desktop or the button ends a hold. Going to the background does not. If the Bluetooth link to the button drops while keyed, ECHOCAT unkeys and says the button disconnected; the phone may take a few seconds to notice a dropped link.
+- **Android 14 and later:** a press works only while ECHOCAT is on screen. A press with the app in the background is not acted on. This applies to every Bluetooth PTT button. iPhone keeps working with the screen locked.
+- **BS-50 rocker (1.6.2).** With a BS-50 paired, the Bluetooth PTT button screen shows **Enable BS-50 rocker controls**. It is off by default. When on, the rocker steps through POTA and SOTA spots.
+
+**Known issue with the BTECH BS-50, as of 7 December 2026.** On the BS-50's current firmware, the release sometimes does not reach the phone on a hold longer than a second or so, and the radio stays keyed. Keep holds short. If the radio stays keyed, press and release the BS-50 button again, or use the on-screen PTT. The 3-minute stop and the unkey on a lost button still apply, because they are in the app. A fix is being made in the mic's firmware; there is no date for it.
 
 ## Dir (Directory)
 
@@ -222,7 +243,7 @@ A **Mail** tab with the folders **In**, **Out**, **Sent** and **Archive**. Needs
 - While the tab is open the radio stays on the gateway. Needs POTACAT 1.14.6.
 - **A copy on the phone (1.6.0).** The phone keeps your folders and every message you have opened. Away from the shack you can read them; writing, Archive, Move and Delete wait until you reconnect. The copy never goes to POTACAT Cloud, it is erased when you remove the pairing, and a Guest Pass never keeps one.
 - The message bar has **Reply**, **Mark unread** and **Delete**.
-- **Not on the phone:** an Archive button, a Deleted folder, Restore, Reply all and, with POTACAT 1.14.7, Winlink forms. You can read archived mail in the Archive folder. Use ECHOCAT Web or the desktop for the rest.
+- **Not on the phone:** an Archive button, a Deleted folder, Restore, Reply all and Winlink forms (no POTACAT release through 1.14.9 passes forms to the phone). You can read archived mail in the Archive folder. Use ECHOCAT Web or the desktop for the rest.
 
 ## Guest Pass
 
@@ -250,9 +271,9 @@ When POTACAT announces a special event, a one-time popup headed *POTACAT EVENT* 
 
 ## Not on the Phone Yet
 
-As of app 1.6.0 with POTACAT 1.14.7:
+As of app 1.6.0 with POTACAT 1.14.9:
 
-- No APRS beacon on the radio, APRS messages or own beacon text. See [APRS](aprs.md).
+- No APRS messages or own beacon text. See [APRS](aprs.md).
 - No **Send 73** for an unlogged FT8 contact.
 - No Winlink Archive button, Deleted folder, Restore, Reply all or forms.
 - No switch to turn WSJT-X Mode off from the phone.

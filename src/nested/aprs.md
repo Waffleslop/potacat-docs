@@ -108,7 +108,9 @@ A beacon is one packet with your position, symbol and comment. The Beacon panel'
 
 The button reads **Beacon on 2 m** or **Beacon on 30 m**. One click sends one packet over your radio, on the band you are listening on.
 
-> **Warning:** There is no confirmation box and no timer. One click, one packet, on the air.
+> **Warning:** There is no confirmation box. One click, one packet, on the air.
+
+On 30 m there is no timer: every beacon is a click. From 1.14.8, **Radio timer (2 m only)** in the Beacon panel repeats your radio beacon every 10, 20 or 30 minutes. It is off by default and has not yet been tried on the air.
 
 Under the button is the frequency and power, for example *144.390 MHz at 5 W, one click*. When it cannot send, the button is greyed and the line under it says why, for example:
 
@@ -126,11 +128,14 @@ POTACAT waits for a clear channel before keying. While it transmits:
 
 A beacon takes about 1.5 s on 2 m and about 3 s on 30 m. POTACAT unkeys on its own if one runs much longer, and closing the window stops it at once. Afterwards a line gives the last one, for example *Last radio beacon 2 min ago · 2.1 s · 4.1 W out · SWR 1.3*. A beacon counts as sent only when the radio reports that it transmitted.
 
+**Heard you (1.14.8).** After a radio beacon or a confirmed radio message, POTACAT watches APRS-IS for 15 minutes and shows which iGate or digipeater heard you, in the APRS window and on ECHOCAT. Usually that is one iGate per beacon.
+
 The path is WIDE1-1,WIDE2-1 on 2 m and WIDE1-1 on 30 m.
 
 **On 30 m,** the APRS signal sits just below the top of the band, 10.150 MHz.
 
 - On a FlexRadio, POTACAT narrows the transmit filter to 1400-2000 Hz for the beacon and puts your own filter back afterwards.
+- From 1.14.8, for listening on 30 m: the radio must read back within 50 Hz of 10.1476 MHz before POTACAT says it is listening, a radio left on lower sideband is named in the note, and a narrow FlexRadio receive filter is widened for listening and put back when you stop.
 - On other radios POTACAT cannot set the transmit filter. A radio whose transmit filter is wider than about 2400 Hz may refuse to transmit there, so set a narrower one on the radio.
 
 ### Beacon on the internet
@@ -189,7 +194,9 @@ A choice you make is kept.
 
 Press **Messages** at the top. A number beside it counts unread messages.
 
-> **Note:** Messages go out over the internet only (APRS-IS), never on the radio.
+> **Note:** Before 1.14.8, messages go out over the internet only (APRS-IS), never on the radio.
+
+From 1.14.8 the compose box has **Send over:** **Internet** or **Radio**. Radio is offered while your radio is listening, and the line under the box names the band, frequency and call before you press **Send**. On 30 m every message is one press.
 
 - Conversations are on the left, with a search box and **New**.
 - Write in **To** and the message box, up to 67 characters, then press **Send**.
@@ -216,7 +223,7 @@ ECHOCAT Web has an **APRS** tab: the station list and map, **Listen on my radio*
 
 ## On Your Phone (the ECHOCAT App)
 
-From app 1.6.0, with POTACAT 1.14.7, the ECHOCAT app has an **APRS** tab with the map and list, **Listen**, the band and iGate settings and an internet beacon. It cannot beacon on the radio or send messages. See [The ECHOCAT App](echocat-app.md#aprs-tab).
+From app 1.6.0, with POTACAT 1.14.7, the ECHOCAT app has an **APRS** tab with the map and list, **Listen**, the band and iGate settings and an internet beacon. With POTACAT 1.14.8 or newer it can also send one beacon over the radio. It cannot send messages. See [The ECHOCAT App](echocat-app.md#aprs-tab).
 
 ## Idle Mode
 
@@ -226,7 +233,7 @@ In **Settings > Station**, **Idle Mode** has an **APRS** choice: the radio liste
 
 - Listening and the radio beacon use Dire Wolf, which is in POTACAT's Windows, macOS and Linux installers. The APRS-IS map, the internet beacon and messages need no Dire Wolf.
 - 30 m APRS is 300 baud; 2 m is 1200 baud. On 30 m POTACAT decodes and sends the ordinary 300-baud signal only. Robust Packet (RPR) signals are not decoded.
-- APRS on the radio runs on the computer the radio is connected to, not on a POTACAT that [drives a remote shack](remote-desktop.md).
+- APRS on the radio runs on the computer the radio is connected to. From 1.14.8, a POTACAT that [drives a remote shack](remote-desktop.md) can start APRS listening on the shack's radio.
 
 ## What Has Been Tried on the Air
 
@@ -235,6 +242,7 @@ As of 1.14.7:
 - **30 m on a FlexRadio:** listening, the iGate passing a packet to APRS-IS, and one radio beacon have each been confirmed, on one radio. The 30 m beacon has not been tried on any other radio.
 - **2 m:** neither listening nor the radio beacon has been confirmed on the air yet.
 - **Messages:** not yet tried on the air.
+- **New in 1.14.8:** the 2 m radio timer and automatic radio retries have not yet been tried on the air.
 - **Mac and Linux:** listening has been tried on Windows only.
 
 If you try any of these, please send a report from [Report a Bug](../community--support.md#report-a-bug).

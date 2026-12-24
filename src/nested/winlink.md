@@ -4,6 +4,8 @@
 
 POTACAT sends and receives Winlink email from your shack: over the internet on Windows, Linux and Mac, over the radio with ARDOP (HF) and packet, and with your own copy of VARA HF or VARA FM. There is nothing else to install. POTACAT runs [Pat](https://getpat.io/), the open-source Winlink client, in the background, and starts it the first time you use mail.
 
+As of 1.14.10: Winlink internet mail works on Windows, Linux and Mac. ARDOP and packet over the radio have connected to gateways on Windows; on Linux and the Mac they have not yet been confirmed on the air.
+
 Open it from **More ▾ > Winlink Mail**. It is always in the menu, with nothing to turn on. The mail window has **Inbox**, **Outbox**, **Sent**, **Archive** and, from 1.14.5, **Deleted**, a composer with attachments, and a position report.
 
 > **Note:** Winlink is amateur radio. The first time you send a message or start a session, POTACAT shows a short reminder: no business traffic, and nothing that needs privacy. The Winlink network is run by the Amateur Radio Safety Foundation.
@@ -75,6 +77,49 @@ A form is a web page written by someone else, and a received form came from whoe
 
 Forms need Pat 1.0.1 or newer, which POTACAT's own Pat is. With an older Pat set under **Settings > Station > Winlink > Advanced**, the Forms panel says *Winlink forms need Pat 1.0.1 or newer.* and names the version it found.
 
+## The Winlink catalog
+
+> **New in POTACAT 1.14.8.** The ECHOCAT app does not have the Catalog.
+
+Winlink can mail you things on request: propagation forecasts, weather text, lists of gateways and their frequencies, the stations near you, and help files. In Winlink Express this is called "Winlink Catalog Requests". In POTACAT it is the **Catalog** button in the Winlink Mail window.
+
+1. Open **Winlink Mail** and press **Catalog**.
+2. Tick what you want and press **Put in Outbox**.
+3. Press **Send / Receive**. Wait a few minutes, then press **Send / Receive** again. Each thing you asked for is now a message in your Inbox.
+
+The second Send / Receive matters. Winlink needs a few minutes to prepare each answer, so the answers are not there on the same connection that carried your request.
+
+### The short list and the full catalog
+
+The panel opens with a short list of well-known items, so you can use it at once.
+
+Winlink has several hundred more: weather for every US state, marine forecasts, satellite pictures and more. To see them all, press **Get the full catalog**, then **Send / Receive**, wait a few minutes and **Send / Receive** again. Winlink sends the catalog as a message of about 70 KB. When it is in your Inbox, POTACAT reads it and the panel shows the whole catalog, with a size for each item. You do not have to open the message or save anything.
+
+Over the radio 70 KB takes a long time, so POTACAT asks first. Over Telnet (the internet) it takes seconds: if you can, get the full catalog over Telnet once, and use the radio for the small requests after that.
+
+Press **Update the catalog** now and then to get Winlink's newest list.
+
+### Finding things
+
+Type in the **Find** box: a word from the name, a state ("Texas forecast"), or an item code ("PROP_3DAY"). With the full catalog the list is grouped by category; click a category to open it.
+
+### Your picks
+
+The items you asked for before are kept at the top under **Your picks**, newest first. Click the star on any row to keep it there for good.
+
+### Sizes
+
+With the full catalog each row shows its size. The bar at the bottom adds up what you have ticked. When a request is large for a radio link, one line says so. It is advice only; POTACAT never stops you.
+
+### Good to know
+
+- Putting a request in the Outbox does not transmit. Nothing goes out until you press Send / Receive.
+- POTACAT never asks Winlink for anything by itself.
+- More than 10 items in one request go out as more than one message. That is normal.
+- "The 30 stations nearest your last position report" needs a position report first: **Templates > Position report**.
+- If you already asked for the catalog from another program, POTACAT finds that message in your Inbox and uses it.
+- Driving a remote shack from a second computer: the Catalog works there too, once the shack PC runs the same POTACAT version.
+
 ## Favorites, Templates and the Address Book
 
 From 1.14.4, in the Winlink Mail window on the desktop. These are not in ECHOCAT Web.
@@ -87,7 +132,7 @@ From 1.14.4, in the Winlink Mail window on the desktop. These are not in ECHOCAT
 
 Messages you write wait in the **Outbox** until the next **Send / Receive**. Choose how they go in **Send via**.
 
-> **Where Winlink works, as of 1.14.6.** Internet mail works on Windows, Linux and Mac. ARDOP and packet over the radio are built in on all three; packet mail has gone through on the air, and on the Mac neither has been confirmed with a gateway yet. VARA HF and VARA FM are your own copy of VARA.
+> **Where Winlink works, as of 1.14.10.** Winlink internet mail works on Windows, Linux and Mac. ARDOP and packet over the radio have connected to gateways on Windows; on Linux and the Mac they have not yet been confirmed on the air. VARA HF and VARA FM are your own copy of VARA.
 
 ### Over the internet
 
@@ -132,7 +177,7 @@ VARA is EA5HVK's modem. You install and license it yourself; POTACAT doesn't ins
 
 1. Tick **Use VARA HF** or **Use VARA FM**.
 2. Click **Set up VARA HF for me** (or **Set up VARA FM for me**). POTACAT configures VARA for the active radio, including its sound card or the cables, PTT (set to VOX) and the port. It then starts VARA and checks that VARA opened the devices. VARA is configured again whenever a session starts it or you switch radios.
-3. Leave **Start VARA for me when a session needs it** ticked. VARA starts once and stays open between sessions; POTACAT never closes it.
+3. Leave **Start VARA for me when a session needs it** ticked. VARA starts once and stays open between sessions. One exception, from 1.14.8: a VARA that POTACAT started for a session begun from ECHOCAT (phone or web) is closed again when that session is over, unless a session at this computer has used it since. A VARA you started yourself is never closed.
 
 VARA must never use POTACAT's own COM ports. If a VARA FM or VARA HF setting names POTACAT's CAT, PTT or CW key port, setup logs it, and POTACAT won't start that VARA until you change it (set VARA's PTT to VOX).
 
@@ -159,6 +204,14 @@ From 1.14.2, packet's **TX delay** and **tail** can be set in **Settings > Stati
 From 1.14.5, packet closes its link to the gateway cleanly. When a session ends, the modem stays up until the gateway answers the disconnect, 10 seconds at most, and the status bar shows **Closing the link to** the gateway meanwhile. Press **Stop** a second time to end it at once. Before 1.14.5 the gateway could keep the old link open and turn away every call for up to 15 minutes.
 
 If a gateway answers a call but sends no greeting, the status says: *The gateway is still holding the last link, or its greeting did not decode here. Wait a few minutes and try again. If it keeps happening, check the receive level.* POTACAT does not retry such a call by itself.
+
+## Answer Winlink Calls When Idle
+
+> **New in POTACAT 1.14.10.** Not yet tried on the air.
+
+**Settings > Station**, under **Winlink (email over radio)**, has a setting for each radio, **Answer Winlink calls when idle (this radio)**. It is off by default.
+
+When it is on and Idle Mode starts, POTACAT listens on your channel with ARDOP and capped power, so a station that calls you gets its mail. PTT, a spot click or any use of the radio ends it and puts everything back.
 
 ## When a Session Does Not Finish
 

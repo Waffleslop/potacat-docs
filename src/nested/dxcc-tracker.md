@@ -13,4 +13,4 @@ On an ADIF log the tracker counts every entity in the log, confirmed or not. Fro
 
 
 
-> **Note:** From 1.14.0, eQSL and ClubLog confirmations count as confirmed, as LoTW and paper cards do.
+> **Note:** From 1.14.0, eQSL and ClubLog confirmations count as confirmed, as LoTW and paper cards do. From 1.14.10, a contact QRZ shows as confirmed counts too.

@@ -14,6 +14,20 @@
 
 This is the one place the docs describe how to report a problem. Other pages link here.
 
+### Before you report a problem
+
+A report we can act on says five things:
+
+1. **Your radio,** and how it is connected to the computer.
+2. **Your computer's system:** Windows, Mac or Linux.
+3. **Your POTACAT version.**
+4. **What you pressed or clicked,** in order.
+5. **What happened,** and what you expected instead.
+
+**Report a Bug** in POTACAT, described next, fills in the radio, how it is connected and the recent log for you. You add one sentence for items 4 and 5.
+
+For a problem in the ECHOCAT phone app, add the app's version, which **Settings > Help > About** shows.
+
 ### From POTACAT (the best way)
 
 1. Open **Settings** and click **🐞 Report a Bug** at the bottom of the tab list on the left.

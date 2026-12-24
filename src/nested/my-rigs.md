@@ -71,6 +71,8 @@ For the TS-480, TS-590S/SG, TS-890S and TS-990S, **Transmit audio input:** in **
 
 POTACAT tells the radio which one to send each time it transmits. The wrong one puts a carrier on the air with no audio. A TS-480 asks you on its first transmit.
 
+From 1.14.10 the FT-991 and FT-991A have **Transmit audio input** too. See [FT-991A notes](rig-ftdx10-3000.md#ft-991a-notes).
+
 ## Transmit On (One Audio Channel)
 
 From 1.14.7. Some interfaces key their own VOX from the right audio channel, such as the Digirig DR-891 on an FT-891. For these, transmit audio can go out on the left channel only.

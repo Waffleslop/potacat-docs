@@ -38,7 +38,7 @@ From 1.14.0, pictures from MMSSTV decode in all the common modes:
 
 ## No power out on SSTV, but FT8 works
 
-The radio keys, but little or nothing goes out, while JTCAT FT8 reaches full power on the same radio. Check in this order:
+The radio keys, but little or nothing goes out, while JTCAT FT8 reaches full power on the same radio. (If FT8 makes no power either, see [FT8 keys the radio but no power out](https://potacat.com/guides/ft8-no-power-out/) on potacat.com.) Check in this order:
 
 1. **Drive** in the SSTV window. It is its own slider; raise it while watching **PWR**.
 2. **⚙ > Audio > Transmit** in the SSTV window. It should be blank (follow My Rigs) or the radio's sound card, not the computer's speakers or an old device.

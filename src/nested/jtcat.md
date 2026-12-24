@@ -99,7 +99,7 @@ JTCAT won't transmit while the WebSDR is the receive source, because a WebSDR ca
 
 ## Radio Mode (DATA) Setup
 
-The rig must be in its data mode — USB-D on Icom, DATA-USB on Yaesu, DIGU on Kenwood, DATA A on Elecraft. JTCAT sets and enforces this automatically (the log shows `post-reconnect mode enforcement: FT8`), but a few radios need extra attention:
+The rig must be in its data mode — USB-D on Icom, DATA-USB on Yaesu, DIGU on Kenwood, DATA A on Elecraft. JTCAT sets and enforces this automatically (the log shows `post-reconnect mode enforcement: FT8`). If the radio keys but makes no power, see [FT8 keys the radio but no power out](https://potacat.com/guides/ft8-no-power-out/) on potacat.com. A few radios need extra attention:
 
 - **Yaesu** — the data mode is labeled DATA on most models and PKT on some older ones; either way, make sure data-mode audio comes from the rear/USB input (**DATA MOD = USB** — some rigs default it to the ACC jack).
 - **Yaesu FTDX10 / FTDX101 family** — in DATA mode these rigs can transmit offset from the dial by the carrier point (roughly 600 Hz) with a narrowed filter. Set **MENU → OPERATION SETTING → GENERAL → DATA MODE** to `Others` (or `DATA-STD`, depending on firmware) so TX lands where the dial says.
@@ -145,6 +145,8 @@ It's the same as WSJT-X's Split Operation **Fake It**. It works for FT8, FT4 and
 
 ## Transmit Level: TX Pwr, Drive and ALC
 
+If the radio keys on FT8 but puts out little or no power, the step-by-step checklist is on potacat.com: [FT8 keys the radio but no power out](https://potacat.com/guides/ft8-no-power-out/).
+
 The audio bar in the JTCAT window has two transmit controls that do different jobs:
 
 - **TX Pwr** sets the radio's **RF output power**, in watts, over CAT.
@@ -182,6 +184,18 @@ JTTY (the WSJT-X 3.2 keyboard mode: 4-GFSK, 127 Hz wide, no timed sequences) has
 
 - **Chats.** The tab strip above the decodes holds all traffic plus one tab per station. Double-click a line to open a chat with that station and see the exchange as a conversation; the composer has the pair of callsigns filled in. A station calling you opens a tab without switching you away from the one you are in. Right-click a tab for **Log** (log the QSO) and **Close**. Chats work with **Style** set to **FT8**.
 - **CQ on a clear spot.** When you call CQ, JTCAT first moves to the quietest spot near your offset, measured over the last 30 seconds of the passband, so a fresh session no longer calls on 1500 Hz with everyone else. **Clear spot** does the same on demand. Turn on **Hold** (Hold TX frequency) to stay where you are. The move is made on the shack, so a CQ from the phone or a [paired laptop](remote-desktop.md) gets it too.
+
+## MSK144 (Beta)
+
+> **New in POTACAT 1.14.10.** It is a Beta: decoding and the exchange are tested against recorded and generated signals, but not yet against a live meteor shower. Reports are welcome.
+
+MSK144 is the meteor scatter mode, for 6 m and 2 m. Pick **MSK144 (Beta)** in the JTCAT mode list.
+
+- POTACAT receives the short pings and decodes them.
+- It transmits in 15-second periods on 6 m and 30-second periods on 2 m. You can change the period.
+- It runs the exchange for you with auto-sequence, as in FT8.
+- Hunt, Run, mode hop, Hound and multi-slice stay off in MSK144.
+- ECHOCAT Web offers MSK144 too.
 
 ## WSPR
 

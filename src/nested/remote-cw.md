@@ -37,6 +37,15 @@ You don't need a paddle at all to work CW remotely: the CW text box and the macr
 - Keyboard mode has one downside: the adapter becomes a keyboard, so your phone's pop-up keyboard disappears while it's connected.
 - The native ECHOCAT iOS/Android apps support MIDI natively — no browser workarounds needed.
 
+### Paddle Memory in ECHOCAT Web
+
+From POTACAT 1.14.9, ECHOCAT Web has **Settings > CW Keyer > Paddle Memory**. It helps when you hear your sidetone late and extra dots or dashes slip in.
+
+- **On (standard)** keeps the keyer exactly as it was.
+- **Second half only**, **Last quarter only** and **Off** make the keyer forget a quick touch early in an element.
+
+A paddle held closed works as before.
+
 ## On-Screen Straight Key
 
 No hardware handy? The ECHOCAT app has an on-screen straight key: in ECHOCAT open **Settings > Modes > CW** (in app 1.5.x, **Settings > Hardware > CW keyer**), and under **On-screen key** turn on **On-screen straight key**. A **Key** button then replaces PTT in CW mode. Hold it down to key — it's your fist, rough edges and all, rather than a stored message.

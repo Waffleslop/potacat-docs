@@ -12,6 +12,12 @@ POTACAT can connect to a Yaesu **FTDX10**, **FT-710** or **FTDX101D/MP** over th
 - **Doesn't work: Winlink over LAN audio.** Winlink needs a sound card on this computer: set **Audio source** to the radio's own USB audio or an interface, not the LAN audio.
 - **Mute the radio's speaker, from 1.14.6.** Tick **Mute the radio's speaker monitor and CW sidetone while POTACAT has the radio** in the rig's settings (FT-710 and FTDX10). POTACAT sets the radio's monitor off and its level to 0 in each mode you use, and puts every mode back when it disconnects or quits.
 
+## Let a digital program key the radio
+
+From 1.14.9, off by default, and not yet tried on the air. WSJT-X, fldigi, JS8Call or N1MM+ connected through POTACAT's logger link can key the radio through the VFO window's PTT, with the program's audio from a virtual cable.
+
+Turn it on in **Settings > Tuning**, under **Let N1MM+ (or another logger) control the radio**: **Let the program key the transmitter**. It shows only for a Yaesu network rig. POTACAT lets go after the PTT Safety Timeout, and at once if the program disconnects.
+
 ## Before you start
 
 **Radio firmware,** at least:
