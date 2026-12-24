@@ -34,7 +34,6 @@ With **CAT RTS = ENABLE**, leave **Disable DTR/RTS on connect** *unchecked* in P
 |------|--------|-----|
 | **RADIO SETTING → MODE SSB → SSB MOD SOURCE** | `REAR` | Without it, remote PTT keys the radio but no audio transmits (the mic still works normally — mic PTT re-selects the mic) |
 | **RADIO SETTING → MODE SSB → REAR SELECT** | `USB` | Takes rear-port TX audio from the USB sound card |
-| **OPERATION SETTING → GENERAL → DATA MODE** | `Others` / `DATA-STD` (label varies by firmware) | In `PSK` mode the TX lands off the dial frequency in DATA modes |
 
 ### FTDX3000
 
@@ -51,13 +50,12 @@ From 1.14.7 these are two **Radio Model** choices: **FTDX101D** at 100 W and **F
 | **MODE SSB → SSB MOD SOURCE** | `REAR` | Options are `MIC`/`REAR` on the 101 family — there is no `AUTO` |
 | **REAR SELECT** | `USB` | TX audio from the USB sound card |
 | **RPORT GAIN** | start around `1` | `50` is far too hot and distorts badly — start at 1 and work up |
-| **DATA MODE** | `Others` (not `PSK`) | In `PSK` mode the radio shifts TX ~1.5 kHz below the dial |
 
 > **Note:** On Yaesu rigs the shack mic can stay live during remote SSB transmit — there's no CAT command to mute it. With **SSB MOD SOURCE = REAR** the mic only transmits via its own PTT; otherwise turn the mic down or unplug it when operating remote, or use [SSB over DATA](ssb-over-data.md).
 
 ## CW keying
 
-- Yaesu CAT ports handle **CW text macros** (the `KY` command) but not real-time paddle keying. For a paddle, wire a cheap FTDI/CH340 USB-serial adapter to the radio's **CW KEY jack** and select it as the **CW Key Port** in POTACAT Settings — it keys per-element via DTR pulses regardless of CAT backend.
+- Yaesu CAT ports handle **CW text macros** but not real-time paddle keying. POTACAT writes the text into a keyer memory and plays it back, so it replaces what is stored in **keyer memory 5**, and break-in (BK-IN) must be on. For a paddle, wire a cheap FTDI/CH340 USB-serial adapter to the radio's **CW KEY jack** and select it as the **CW Key Port** in POTACAT Settings — it keys per-element via DTR pulses regardless of CAT backend.
 - **Exception — FTDX101D:** paddle keying works over plain CAT (`TX1;`/`TX0;`) with no adapter needed.
 - **FTDX3000:** the **CW Key Port** must be the radio's *Standard* COM port — never the same port as CAT. Pointing both at one port causes an endless connect/disconnect loop. Leave **CW Key Port** blank unless you have a second port or dedicated keying adapter.
 - Over Hamlib/rigctld there is no per-element CW command at all — POTACAT disables the paddle with a red banner unless a **CW Key Port** is set. Another reason to prefer Serial CAT.
@@ -76,7 +74,7 @@ From 1.14.7 these are two **Radio Model** choices: **FTDX101D** at 100 W and **F
 
 - **Transmit audio input (FT-991 and FT-991A, from 1.14.10).** Over serial CAT, POTACAT sets the radio to take transmit audio from its rear USB jack, so ECHOCAT voice is heard on the air instead of a silent carrier, and puts the menus back when it disconnects. To choose another source, or **As set on the radio (POTACAT changes nothing)**, use **Transmit audio input** in the rig editor (**Settings > Radio**, **Edit**).
 - Before 1.14.10, on a connection other than serial CAT, or with **As set on the radio** chosen: set **MENU 106 SSB MIC SELECT** to `REAR` and **MENU 109 SSB PORT SELECT** to `USB`, so SSB TX audio comes from the USB port — required for ECHOCAT voice. `REAR` turns the front microphone off. On the original FT-991 the same two items are menus **108** and **111**.
-- Like the FT-710, change the radio's **DATA MODE** from `PSK` to `OTHERS` if you use SSB-over-DATA, or TX lands off frequency.
+- Change the radio's **DATA MODE** (menu **062**) from `PSK` to `OTHERS` if you use SSB-over-DATA, or TX lands off frequency.
 - **Sharing the radio with Win4Yaesu:** Win4Yaesu holds the physical CAT port, so give POTACAT a virtual port with rig type **Serial CAT (Kenwood / Yaesu)**. See [Sharing Your Radio with Other Programs](sharing-your-radio.md). Note that com0com does not work inside a Windows VM; VSP Manager (free for hams) is an alternative there.
 
 > **Note:** The FT-991A's `KY` command has no free-text form. Before 1.14.6, CW text macros keyed the transmitter but produced no RF. From 1.14.6, with no **CW Key Port** set, CW text plays through the radio's keyer memory 5, as on the FT-891. POTACAT writes the text into memory 5, so anything you stored there is replaced, and memory 5 must be a text memory: menu **022 CW MEMORY 5** set to `TEXT`, the factory setting. This came from the CAT manual and has not yet been confirmed on a radio. For a paddle or straight key from afar, use a DTR keying adapter on the key jack.
@@ -84,4 +82,4 @@ From 1.14.7 these are two **Radio Model** choices: **FTDX101D** at 100 W and **F
 ## Known quirks
 
 - **FTDX10:** stay on VFO A — some users report misbehavior when the rig is left on VFO B.
-- **FTDX10:** the mode names are DATA-L/DATA-U/DATA-FM only — there is no "DATA-STD" *mode* (the similarly named option belongs to the **DATA MODE** menu setting above).
+- **FTDX10:** the mode names are DATA-L/DATA-U/DATA-FM only; there is no "DATA-STD" mode.

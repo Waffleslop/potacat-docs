@@ -33,7 +33,6 @@ The FT-710 exposes **two COM ports and a USB sound card** over one USB cable. Th
 - In Windows **Sound settings**, set the radio's USB audio device to **16 bit, 44100 Hz (CD Quality)**. The Windows default of 48000 Hz breaks TX audio on this radio.
 - In POTACAT's rig settings, set **RX Audio In** and **TX Audio Out** both to the radio's USB audio codec. A common failure is TX audio routed to the PC speakers instead of the rig.
 - **SSB-over-DATA** (Settings → ECHOCAT) works well on the FT-710. The radio flipping to **DATA-U** in red while you key from the phone is normal and expected — see [SSB over DATA](ssb-over-data.md).
-- If you use SSB-over-DATA, also change the radio's **DATA MODE** setting from `PSK` to `OTHERS` — otherwise TX lands off the dial frequency in DATA mode.
 
 ## CW keying
 
@@ -62,6 +61,6 @@ If the scope still says the library isn't installed, or that the FTDI driver cou
 
 ## Known quirks
 
-- **ATU:** remote tune via CAT is not supported by Yaesu's firmware on this radio — no CAT command starts a tune cycle. Use the front-panel **TUNE** button.
+- **ATU:** POTACAT's ATU button starts a full tune on the FT-710, whether the tuner was on or off. From 1.14.10, with the tuner type set to ATAS, it tunes the ATAS.
 - **SWR bar:** before 1.13.1, POTACAT read the ALC meter as SWR on Yaesu rigs, so a perfect match could show 3:1. From 1.13.1 it reads the real SWR meter, scaled the way Hamlib and WSJT-X scale it.
 - Some users report that a few panel controls (ATT, preamp, COMP, NR, ANF, VOX) don't respond from POTACAT even though the power slider, VFO knob, and power on/off work fine.

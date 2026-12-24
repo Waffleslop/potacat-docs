@@ -110,7 +110,7 @@ To set it yourself: **Settings > Radio**, edit the rig, **Advanced > CI-V pacing
 
 - The Mk II's default CI-V address is **`B6h`**, not the original 7300's `94h`. This is the #1 Mk II gotcha — if you copied settings from an original 7300, fix the address and select the Mk II rig profile.
 - The Mk II has a LAN port, and POTACAT can use it. See [IC-7300 Mk II over the network (LAN)](#ic-7300-mk-ii-over-the-network-lan) below. USB remains the most-proven connection.
-- Everything else on this page (CI-V settings, USB SEND, CW keying, Linux notes) applies to the Mk II as well, with three differences in the radio's menus. The Mk II has no **CI-V USB Baud Rate** item. Echo back is two items, **CI-V USB (A) Echo Back** and **CI-V USB (B) Echo Back**. **USB SEND** and **USB Keying (CW)** name the port as well as the line, for example **USB (A) RTS**.
+- Everything else on this page (CI-V settings, USB SEND, CW keying, Linux notes) applies to the Mk II as well, with three differences in the radio's menus. The Mk II has no **CI-V USB Baud Rate** item. Echo back is two items, **CI-V USB (A) Echo Back** and **CI-V USB (B) Echo Back**. **USB SEND** and **USB Keying (CW)** name the port as well as the line. POTACAT keys CW on RTS of the port chosen for CI-V, so with port A (the one Icom labels CI-V) set **USB Keying (CW)** to **USB (A) RTS**.
 
 ## IC-7300 Mk II over the network (LAN)
 
@@ -143,7 +143,7 @@ Click **Test Connection**. For JTCAT and SSTV over the network, set **Audio sour
 - CI-V address is **`98h`**.
 - **Band scope:** the scope needs 115200 baud over USB. On the radio, set **MENU > SET > Connectors > CI-V > CI-V USB Port** to `Unlink from [REMOTE]` (the factory setting), then **CI-V USB Baud Rate** to `115200`, and set the baud rate in POTACAT to 115200 as well. While the USB port is linked to [REMOTE] it follows the plain **CI-V Baud Rate**, which stops at 19200, and POTACAT at 115200 cannot reach the radio. POTACAT shows this as a setup note from 1.14.6.
 - The USB 3.0 socket, **[USB 2]**, is the I/Q port. POTACAT does not use it; see [IC-7610: the I/Q Port and HDSDR](rig-ic-7610-iq.md).
-- **No TX audio from ECHOCAT/digital modes**: open **MENU > SET > Connectors > MOD Input**. Set **DATA OFF MOD** for voice and the data mode's item (**DATA1 MOD**, **DATA2 MOD** or **DATA3 MOD**) for digital modes to an option that includes `USB`. The audio comes in on **[USB 1]**; **[USB 2]** carries I/Q only.
+- **No TX audio from ECHOCAT/digital modes**: open **MENU > SET > Connectors > MOD Input**. Set **DATA OFF MOD** for voice, and **DATA1 MOD** for digital modes, to an option that includes `USB`. POTACAT uses DATA1, whose factory setting is `ACC`; if you run the radio in DATA2 or DATA3, POTACAT stays there and that mode's item is the one that counts. The audio comes in on **[USB 1]**; **[USB 2]** carries I/Q only.
 - If **Test Connection** passes but the radio never QSYs, type the bare COM port name (e.g. `COM7`) into the manual COM field instead of accepting the auto-detected "Silicon Labs CP210x" dropdown entry.
 
 ## IC-7100 & IC-706MKIIG (DigiRig)

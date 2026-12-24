@@ -20,7 +20,7 @@ From 1.14.4, a K4 connected as **K4 Remote (network)** shows its panadapter in *
 
 ### SWR bar stays empty
 
-The K4 rejects the K3-era `RM1;` SWR query, so POTACAT doesn't poll SWR on the K4. An empty SWR bar is normal on this radio.
+POTACAT doesn't poll SWR on the K4. An empty SWR bar is normal on this radio.
 
 > **Tip:** If the bandwidth looks wide after clicking a spot, check the K4's own per-mode bandwidth defaults — that's usually the radio's stored setting, not POTACAT.
 
@@ -28,8 +28,8 @@ The K4 rejects the K3-era `RM1;` SWR query, so POTACAT doesn't poll SWR on the K
 
 If CW spot clicks land you in a wide filter, two rig-side settings are responsible:
 
-1. **CONFIG > RX BW LOCK** must be `OFF`. When bandwidth is locked, the K3 silently ignores the `FW` (filter width) commands POTACAT sends.
-2. The per-mode **filter bank** (the **FB** button) must have a narrow roofing filter (250/500 Hz) selected for CW. POTACAT sends only `FW` — the DSP width — and never `FB`; the roofing filter choice is something you set once on the rig, and `FW` can only narrow within it.
+1. **CONFIG > RX BW LOCK** must be `OFF`. When bandwidth is locked, the K3 silently ignores the filter width commands POTACAT sends.
+2. The crystal filter (the **XFIL** switch) must be a narrow roofing filter (250/500 Hz) for CW. POTACAT sets only the DSP width and does not operate the crystal filter switch; the roofing filter choice is something you set once on the rig, and the DSP width can only narrow within it.
 
 > **Tip:** Set your preferred per-mode filter widths in **Settings > Tuning** and they'll persist across spot clicks and band changes.
 

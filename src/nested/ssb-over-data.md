@@ -46,7 +46,7 @@ If you keep SSB over Data enabled on a Yaesu, set these radio menus or your tran
 
 | Radio menu | Set to | Why |
 |------------|--------|-----|
-| **DATA MODE** | `Others` | With the default `PSK` setting, the radio shifts TX about 1.5 kHz below the dial in DATA mode. On the FTDX10 this same change fixes the ±600 Hz DATA-mode TX offset. |
+| **DATA MODE** (FT-891 menu 08-01, FT-991A menu 062) | `OTHERS` | With the default `PSK` setting, the radio shifts TX off the dial frequency in DATA mode. The FT-710, FTDX10 and FTDX101 have no DATA MODE item. |
 | **SSB MOD SOURCE** | `REAR` | SSB TX audio comes from the rear port instead of the mic jack. Not on the FT-710: set its **MOD SOURCE** to `USB` or `AUTO` instead. |
 | **REAR SELECT** | `USB` | The rear port sources audio from the USB codec — where POTACAT sends it. The FT-710 has no such item. |
 | **RPORT GAIN** (FTDX101D) | Start around `1` | The default of 50 is far too hot and distorts badly. Increase slowly while watching ALC. |

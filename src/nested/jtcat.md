@@ -102,7 +102,7 @@ JTCAT won't transmit while the WebSDR is the receive source, because a WebSDR ca
 The rig must be in its data mode — USB-D on Icom, DATA-USB on Yaesu, DIGU on Kenwood, DATA A on Elecraft. JTCAT sets and enforces this automatically (the log shows `post-reconnect mode enforcement: FT8`). If the radio keys but makes no power, see [FT8 keys the radio but no power out](https://potacat.com/guides/ft8-no-power-out/) on potacat.com. A few radios need extra attention:
 
 - **Yaesu** — the data mode is labeled DATA on most models and PKT on some older ones; either way, make sure data-mode audio comes from the rear/USB input (**DATA MOD = USB** — some rigs default it to the ACC jack).
-- **Yaesu FTDX10 / FTDX101 family** — in DATA mode these rigs can transmit offset from the dial by the carrier point (roughly 600 Hz) with a narrowed filter. Set **MENU → OPERATION SETTING → GENERAL → DATA MODE** to `Others` (or `DATA-STD`, depending on firmware) so TX lands where the dial says.
+- **Yaesu FTDX10 / FTDX101 family** — in DATA mode these rigs can transmit offset from the dial by the carrier point (roughly 600 Hz) with a narrowed filter. The radio's **DATA SHIFT (SSB)** menu item sets that carrier point; POTACAT has no confirmed value for it yet. See [Yaesu FTDX10, FTDX3000 and FTDX101](rig-ftdx10-3000.md) for what operators have found on these radios.
 - **Elecraft KX2/KX3** — per-band memory recall can override DATA A on a band change. Select **KX2/KX3** as the Radio Model in **Settings → Radio** so POTACAT re-sends the mode after each QSY.
 
 ## Clock Sync
