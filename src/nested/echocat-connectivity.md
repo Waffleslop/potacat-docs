@@ -106,10 +106,10 @@ Any real VPN solves this by putting both devices on one virtual network. Tailsca
 
 ### Version rules (read this first)
 
-- **The newest app needs the newest desktop.** New app features generally ship with a matching POTACAT Desktop release — always update the desktop first.
+- **Update the desktop first.** As of 24 December 2026, use POTACAT 1.14.10 with app 1.6.2 or 1.6.3. An older desktop still connects, but features it doesn't have are hidden, or the app says to update POTACAT.
 - **QR pairing requires desktop v1.9.2 or later.** Older desktops can't pair with current app builds.
 - **App updates arrive over-the-air**: in the app, go to **Settings > Help > About > Check for updates**, then fully close and reopen the app. The build number won't change after an OTA update — that's normal.
-- **OTA updates reach 1.6.0.** On an older App Store / Google Play version, update from the store.
+- **OTA updates reach 1.6.2 and 1.6.3.** On 1.6.0 or an older App Store / Google Play version, update from the store.
 
 ### iOS: QR scans but nothing happens
 

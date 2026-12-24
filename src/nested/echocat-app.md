@@ -1,6 +1,6 @@
 # The ECHOCAT App: What It Has Today
 
-This page describes the ECHOCAT phone app, version 1.6.2, on iPhone and Android, as of 7 December 2026. Version 1.6.2 reached Google Play on 6 December 2026 and the App Store on 7 December 2026. Version 1.6.0 reached the App Store on 22 November 2026. There was no 1.6.1 in either store. Where a feature needs a newer POTACAT desktop, the version is given; the desktop release of 28 November 2026 is 1.14.9.
+This page describes the ECHOCAT phone app as of 24 December 2026: version 1.6.2 on iPhone and version 1.6.3 on Android. Version 1.6.2 reached Google Play on 6 December 2026 and the App Store on 7 December 2026; version 1.6.3 reached Google Play on 8 December 2026. Version 1.6.0 reached the App Store on 22 November 2026. There was no 1.6.1 in either store. Where a feature needs a newer POTACAT desktop, the version is given; the desktop release of 28 November 2026 is 1.14.9.
 
 If your phone is on 1.5.x or 1.6.0, update from the store. Version 1.5.x has an older Settings layout and lacks everything marked **1.6.0** below. Version 1.6.0 lacks what is marked **1.6.2**. **Settings > Help > About** shows your version.
 
@@ -189,8 +189,8 @@ From app 1.6.0, on iPhone and Android, on a phone with Bluetooth LE. A Bluetooth
 - Open **Settings > Station > Bluetooth PTT button** and tap **Pair a button**, then **Pair** beside it under *BUTTONS NEARBY*. The test on that screen lights while the button is held and does not key the radio.
 - Press keys the radio and release unkeys it. It works only while the audio bridge is on and the radio is in a voice mode.
 - A hold stops after 3 minutes. Fifteen seconds before, a card reads *Transmit stops in 15 seconds* with **Keep transmitting**, which adds 3 minutes. With the screen locked the warning is a vibration only.
-- Losing the desktop or the button ends a hold. Going to the background does not. If the Bluetooth link to the button drops while keyed, ECHOCAT unkeys and says the button disconnected; the phone may take a few seconds to notice a dropped link.
-- **Android 14 and later:** a press works only while ECHOCAT is on screen. A press with the app in the background is not acted on. This applies to every Bluetooth PTT button. iPhone keeps working with the screen locked.
+- Losing the desktop or the button ends a hold. Going to the background does not, except on Android 14 and later. If the Bluetooth link to the button drops while keyed, ECHOCAT unkeys and says the button disconnected; the phone may take a few seconds to notice a dropped link.
+- **Android 14 and later:** a press works only while ECHOCAT is on screen. A press with the app in the background is not acted on, and a hold in progress is released when the app leaves the screen, because the phone stops giving the app its microphone. This applies to every Bluetooth PTT button. iPhone keeps working with the screen locked.
 - **BS-50 rocker (1.6.2).** With a BS-50 paired, the Bluetooth PTT button screen shows **Enable BS-50 rocker controls**. It is off by default. When on, the rocker steps through POTA and SOTA spots.
 
 **Known issue with the BTECH BS-50, as of 7 December 2026.** On the BS-50's current firmware, the release sometimes does not reach the phone on a hold longer than a second or so, and the radio stays keyed. Keep holds short. If the radio stays keyed, press and release the BS-50 button again, or use the on-screen PTT. The 3-minute stop and the unkey on a lost button still apply, because they are in the app. A fix is being made in the mic's firmware; there is no date for it.
@@ -243,7 +243,8 @@ A **Mail** tab with the folders **In**, **Out**, **Sent** and **Archive**. Needs
 - While the tab is open the radio stays on the gateway. Needs POTACAT 1.14.6.
 - **A copy on the phone (1.6.0).** The phone keeps your folders and every message you have opened. Away from the shack you can read them; writing, Archive, Move and Delete wait until you reconnect. The copy never goes to POTACAT Cloud, it is erased when you remove the pairing, and a Guest Pass never keeps one.
 - The message bar has **Reply**, **Mark unread** and **Delete**.
-- **Not on the phone:** an Archive button, a Deleted folder, Restore, Reply all and Winlink forms (no POTACAT release through 1.14.9 passes forms to the phone). You can read archived mail in the Archive folder. Use ECHOCAT Web or the desktop for the rest.
+- **Winlink forms.** With POTACAT 1.14.7 or later on the desktop, **Write** offers **Blank message** or **Form**. A message that carries a form can be viewed and, when the form has a reply form, answered.
+- **Not on the phone:** an Archive button, a Deleted folder, Restore and Reply all. You can read archived mail in the Archive folder. Use ECHOCAT Web or the desktop for the rest.
 
 ## Guest Pass
 
@@ -271,10 +272,10 @@ When POTACAT announces a special event, a one-time popup headed *POTACAT EVENT* 
 
 ## Not on the Phone Yet
 
-As of app 1.6.0 with POTACAT 1.14.9:
+As of app 1.6.2 (iPhone) and 1.6.3 (Android) with POTACAT 1.14.10:
 
 - No APRS messages or own beacon text. See [APRS](aprs.md).
 - No **Send 73** for an unlogged FT8 contact.
-- No Winlink Archive button, Deleted folder, Restore, Reply all or forms.
+- No Winlink Archive button, Deleted folder, Restore or Reply all.
 - No switch to turn WSJT-X Mode off from the phone.
 - No FlexRadio direct on Android.
